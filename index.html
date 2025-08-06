@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一個環工博士的幸福方程式：PERMANENT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #006778; /* 一種平靜、專業的藍綠色 */
+            --secondary-color: #2e8b57; /* 一種充滿活力的綠色，用於強調 */
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --accent-color: #f0a500; /* 強調行動的亮色 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; /* 平滑滾動效果 */
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem; /* 增加內邊距 */
+            border-bottom-left-radius: 30px; /* 更大的圓角 */
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 增加陰影 */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem; /* 調整字體大小 */
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3); /* 文字陰影 */
+        }
+
+        header p {
+            font-size: 1.3rem; /* 調整字體大小 */
+            opacity: 0.95;
+            margin-top: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        nav {
+            background-color: var(--text-color);
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky; /* 導航欄固定 */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-color);
+        }
+
+        section {
+            padding: 4rem 1rem; /* 增加區塊上下內邊距 */
+            border-bottom: 1px solid #e0e0e0; /* 稍微加深分隔線 */
+        }
+        
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem; /* 調整標題字體大小 */
+            color: var(--primary-color);
+            margin-bottom: 3.5rem; /* 增加標題下方間距 */
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.15rem; /* 調整引言字體大小 */
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            color: #555; /* 調整引言文字顏色 */
+        }
+
+        .permanent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem; /* 增加卡片間距 */
+        }
+
+        .permanent-card {
+            background: var(--card-bg);
+            border-radius: 15px; /* 增加卡片圓角 */
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem; /* 增加卡片內邊距 */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border-left: 5px solid var(--secondary-color); /* 左邊框強調 */
+        }
+
+        .permanent-card:hover {
+            transform: translateY(-8px) scale(1.02); /* 懸停效果更明顯 */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .permanent-card h3 {
+            font-size: 1.8rem; /* 調整卡片標題字體大小 */
+            color: var(--primary-color); /* 統一標題顏色 */
+            margin-top: 0;
+            margin-bottom: 1rem;
+            display: flex; /* 使用flex對齊圖標和文字 */
+            align-items: center;
+        }
+        
+        .permanent-card h3 .icon { /* 圖標樣式 */
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .permanent-card strong {
+            color: var(--secondary-color); /* 強調文字顏色 */
+            font-weight: 700;
+        }
+        
+        .permanent-card .practice { /* 「馬上練習」區塊樣式 */
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f0f8ff; /* 淡藍色背景 */
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .permanent-card .practice strong {
+            color: var(--primary-color);
+        }
+
+        .neuro-list {
+            list-style-type: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .neuro-list li {
+            background-color: var(--card-bg);
+            padding: 1.5rem 2rem; /* 增加內邊距 */
+            margin-bottom: 1.5rem; /* 增加列表項間距 */
+            border-left: 5px solid var(--accent-color); /* 強調色 */
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .neuro-list li strong {
+            color: var(--primary-color);
+        }
+
+        .author-section {
+            background-color: #e9f5f2; /* 淡雅背景色 */
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+        }
+        
+        .author-section img { /* 作者圖片樣式 */
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 5px solid var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .author-section p {
+            max-width: 700px;
+            margin: 0 auto 1rem auto;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: var(--text-color);
+            color: #e0e0e0; /* 調整頁腳文字顏色 */
+            text-align: center;
+            padding: 3rem 2rem; /* 增加頁腳內邊距 */
+            font-size: 0.95rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 回到頂部按鈕 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: opacity 0.3s, visibility 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1001;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            header p {
+                font-size: 1.1rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            nav {
+                position: static; /* 在小屏幕上取消固定 */
+            }
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+            .permanent-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>一個環工博士的幸福方程式</h1>
+            <p>從處理「污水」到淨化「心靈」，一位非典型幸福探尋者的實踐藍圖</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#intro">書本簡介</a>
+        <a href="#permanent-model">PERMANENT 模型</a>
+        <a href="#neuroscience">正念與腦科學</a>
+        <a href="#author">關於作者</a>
+    </nav>
+
+    <main class="container">
+        <section id="intro">
+            <h2><span class="icon">📖</span>書本核心理念</h2>
+            <p class="intro-text">
+                您是否想過，我們內心的壓力、焦慮與迷茫，是否也像一個亟需細心照護的生態系統？ 我們是否能像設計高效的工程系統一樣，為自己打造一套可持續、有韌性的「幸福系統」？
+            </p>
+            <p class="intro-text">
+                本書作者，<strong>何俊明博士</strong>，一位投身污水處理研究的環境工程博士，將他嚴謹的工程師思維、跨領域的教學經驗（包含餐旅管理），以及多年的正念冥想實踐，融合成一套獨特且可操作的幸福指南——<strong>「PERMANENT 幸福方程式」</strong>。
+            </p>
+             <p class="intro-text">
+                這不只是一本書，這是一份邀請您成為自己「幸福總工程師」的操作手冊，動手設計、建構並維護您夢寐以求的豐盛人生。
+            </p>
+        </section>
+
+        <section id="permanent-model">
+            <h2><span class="icon">💡</span>解鎖你的內在力量：PERMANENT 幸福方程式</h2>
+            <p class="intro-text">「PERMANENT」代表九個相輔相成、缺一不可的幸福基石。它們如同一個動態的「心靈生態系」，彼此支持、相互滋養，能為您的生命帶來「1+1 > 2」的綜效。</p>
+            <div class="permanent-grid">
+                
+                <article class="permanent-card">
+                    <h3><span class="icon">🧘</span>P - 當下覺察 (Present Moment Awareness)</h3>
+                    <p><strong>核心理念</strong>：透過「正念」，為混亂的思緒定錨，不做評判地專注於此刻，是整個幸福系統的地基。</p>
+                    <p><strong>工程師視角</strong>：如同為內心系統安裝一套高敏感度的「即時監測儀」，客觀讀取情緒、思緒的「原始數據」，是做出智慧回應的基礎。</p>
+                    <div class="practice">
+                        <p><strong>馬上練習</strong>：每天從3-5分鐘的「呼吸覺察」開始，當發現心思飄走，就溫柔地把它帶回呼吸的感受上。每一次帶回，都是在鍛鍊你的「心靈肌肉」。</p>
+                    </div>
+                </article>
+
+                <article class="permanent-card">
+                    <h3><span class="icon">🎭</span>E - 情緒智能 (Emotional Intelligence)</h3>
+                    <p><strong>核心理念</strong>：學習與情緒共舞，而非被情緒掌控。情緒是內在的信號，高EQ是讀懂信號並智慧調控的「控制系統」。</p>
+                    <p><strong>工程師視角</strong>：情緒是系統的「實時反饋信號」。情商就是根據這些信號進行調節的「控制系統」，確保系統穩定運行，避免「過熱」或「崩潰」。</p>
+                    <div class="practice">
+                        <p><strong>馬上練習</strong>：在一天中設定幾個「情緒偵測點」，暫停、深呼吸，並試著用具體的詞彙為你當下的感受命名（如：焦慮、興奮、疲憊）。</p>
+                    </div>
+                </article>
+
+                <article class="permanent-card">
+                    <h3><span class="icon">🤝</span>R - 人際關係 (Relationships)</h3>
+                    <p><strong>核心理念</strong>：溫暖、穩定、有品質的人際連結，是預測長久幸福的最強因子，是我們最穩固的「社會基礎設施」。</p>
+                    <p><strong>工程師視角</strong>：人際網絡如同城市的「關鍵基礎設施」（水、電、通訊）。感恩與同理心是確保情感、支持等「資源」在網絡中順暢流動的「輸送系統」。</p>
+                     <div class="practice">
+                        <p><strong>馬上練習</strong>：啟動你的「感恩雷達」，每天刻意找出身邊家人朋友一件值得感謝的小事，並真誠地表達出來。</p>
+                    </div>
+                </article>
+
+                <article class="permanent-card">
+                    <h3><span class="icon">🌟</span>M - 生命意義 (Meaning)</h3>
+                    <p><strong>核心理念</strong>：如同夜空中的「北極星」，在迷茫時為人生旅程指引方向，賦予我們穿越困難的力量。</p>
+                    <p><strong>工程師視角</strong>：尋找意義，就像在定義你人生這個複雜系統的「核心功能」與「價值主張」——你被設計來為世界貢獻什麼？</p>
+                    <div class="practice">
+                        <p><strong>馬上練習</strong>：繪製你的「意義地圖」，回想讓你完全投入、忘記時間的「心流時刻」，那裡可能藏著你的熱情與意義所在。</p>
+                    </div>
+                </article>
+
+                <article class="permanent-card">
+                    <h3><span class="icon">🏆</span>A - 成就感 (Achievement)</h3>
+                    <p><strong>核心理念</strong>：源於為有意義的目標投入努力、克服挑戰後，內心湧現的肯定與勝任感，是內在「成長引擎」的信號。</p>
+                    <p><strong>工程師視角</strong>：運用「專案管理」思維，將目標SMART化，並分解為具體的「施工步驟」，監控進度、評估風險，讓「成長系統」高效運轉。</p>
+                    <div class="practice">
+                        <p><strong>馬上練習</strong>：選擇一個對你有意義的目標，將其SMART化，並規劃出你能做的「第一件小事」，完成後，刻意感受那份努力帶來的「真實自豪感」。</p>
+                    </div>
+                </article>
+                
+                <article class="permanent-card">
+                    <h3><span class="icon">😴</span>N - 充足睡眠 (Needed Sleep)</h3>
+                    <p><strong>核心理念</strong>：絕非奢侈品，而是身心進行「黃金維修期」的必需品。睡眠時，大腦正在進行排毒、記憶鞏固和情緒校準等關鍵工作。</p>
+                    <p><strong>工程師視角</strong>：睡眠是精密系統每日必需的「停機維護時間」。長期犧牲睡眠，如同強迫儀器超負荷運轉，必將導致系統效能全面下降。</p>
+                     <div class="practice">
+                        <p><strong>馬上練習</strong>：建立規律的生理時鐘，並培養睡前放鬆儀式，如閱讀、溫水澡或靜心練習，打造你的「五星級睡眠環境」。</p>
+                    </div>
+                </article>
+                
+                <article class="permanent-card">
+                    <h3><span class="icon">🏃</span>E - 規律運動 (Exercise)</h3>
+                    <p><strong>核心理念</strong>：不僅鍛鍊身體，更是活化大腦、提升情緒的「能量發電廠」。運動是天然的壓力舒緩閥與快樂推進器。（像我喜歡打桌球，就是很好的運動！）</p>
+                    <p><strong>工程師視角</strong>：久坐不動如同讓機器長時間「閒置鏽蝕」。規律運動是維持系統「動能」、提升「運轉效率」、強化「結構強度」的關鍵。</p>
+                     <div class="practice">
+                        <p><strong>馬上練習</strong>：最好的運動就是你「願意一直做下去」的運動。從「微行動」開始，見縫插針，將身體活動融入每日生活。</p>
+                    </div>
+                </article>
+                
+                <article class="permanent-card">
+                    <h3><span class="icon">🥗</span>N - 均衡營養 (Nutrition)</h3>
+                    <p><strong>核心理念</strong>：你吃的每一口食物，都在為你的大腦和情緒提供「建築材料」和「運作燃料」。</p>
+                    <p><strong>工程師視角</strong>：「垃圾進，垃圾出」，為你的「生物引擎」選擇「最佳燃料配比」。均衡飲食是確保系統長期穩定運轉的關鍵。</p>
+                    <div class="practice">
+                        <p><strong>馬上練習</strong>：擁抱「我的餐盤」口訣，並練習「正念飲食」——細嚼慢嚥，專心吃飯，重新連結身體「餓」與「飽」的智慧。</p>
+                    </div>
+                </article>
+                
+                <article class="permanent-card">
+                    <h3><span class="icon">🧠</span>T - 積極思維 (Thinking)</h3>
+                    <p><strong>核心理念</strong>：你的「心態」，決定你的世界。培養「成長心態」，相信能力可透過努力鍛鍊，是通往幸福的「超級加速器」。</p>
+                    <p><strong>工程師視角</strong>：「成長心態」就像一個先進、開放、具備學習能力的「操作系統」(OS)，能將「錯誤訊息」（失敗）視為「除錯資訊」，不斷自我優化升級。</p>
+                    <div class="practice">
+                        <p><strong>馬上練習</strong>：覺察內在「定型心態」的聲音（如“我不行”），並有意識地用「成長心態」的語言回話（如“我『還沒』學會，但我可以試試”）。</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="neuroscience">
+            <h2><span class="icon">🔬</span>科學的洞見：正念如何重塑你的大腦？</h2>
+            <p class="intro-text">
+                本書附錄特別為對腦科學有興趣的讀者，深入探討了正念冥想對大腦神經的影響。這不是玄學，而是可以透過科學觀察到的真實改變！
+            </p>
+            <ul class="neuro-list">
+                <li><strong>結構改變</strong>：長期練習可增加與<strong>學習、記憶和情緒調節</strong>相關的「海馬迴」灰質密度，同時降低與<strong>壓力反應</strong>相關的「杏仁核」灰質密度。</li>
+                <li><strong>功能優化</strong>：降低「預設模式網絡 (DMN)」的過度活躍（減少胡思亂想和焦慮），同時強化「執行控制網絡 (CEN)」的功能（提升專注力與決策力）。</li>
+                <li><strong>化學平衡</strong>：有助於提升帶來幸福感的「血清素」、愉悅感的「多巴胺」，並降低壓力荷爾蒙「皮質醇」的水平。</li>
+                <li><strong>腦波轉變</strong>：腦波會從緊張的β波，轉向放鬆的α波和θ波，讓大腦獲得高品質的休息。</li>
+            </ul>
+            <p class="intro-text">
+                這證明了透過刻意的練習，我們有能力重塑自己的大腦，讓它更健康、更有韌性。
+            </p>
+        </section>
+
+        <section id="author" class="author-section">
+                         <h2><span class="icon">👨‍🏫</span>關於作者：何俊明 博士</h2>
+            <p>
+                從嘉義田埂間的農家子弟，到國立台灣大學的環工博士；從鑽研污水處理的工程師，到跨足餐旅管理與探索內在心靈的大學教師。何博士的旅程充滿了跨界與整合。
+            </p>
+            <p>
+                他熱愛教學、研究與服務（目前任教於東南科技大學），更期待透過這本書，將他融合了嚴謹工程訓練、跨領域觀察（包含他對桌球的熱愛），以及溫暖生命體驗的幸福探索，真誠地分享給每一位讀者。
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>準備好開始設計你的幸福人生了嗎？ 這趟精彩的旅程，現在才正要開始。</p>
+        <p>&copy; 2025 何俊明博士。網站內容根據《一個環工博士正在實踐的幸福方程式》摘要編製。</p>
+        <p>網頁設計與製作：AI 協作</p>
+    </footer>
+
+    <a href="#" class="back-to-top" title="回到頂部">⬆️</a>
+
+    <script>
+        // 回到頂部按鈕的顯示邏輯
+        const backToTopButton = document.querySelector(".back-to-top");
+
+        window.addEventListener("scroll", () => {
+            if (window.pageYOffset > 300) { // 當滾動超過300像素時顯示按鈕
+                backToTopButton.classList.add("visible");
+            } else {
+                backToTopButton.classList.remove("visible");
+            }
+        });
+    </script>
+
+</body>
+</html>
